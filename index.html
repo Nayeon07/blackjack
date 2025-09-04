@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8" />
+    <title>TheBlackJack</title>
+    <link rel="stylesheet" type="text/css" 
+	href="css/style.css">
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Atma:wght@300;400;500;600;700&family=Dongle&family=Nanum+Gothic&family=Nanum+Pen+Script&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+	<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+	<script src="js/script.js"></script>
+</head>
+<body>
+    <!-- 게임 초기 화면 -->
+    <div id="home" class="srn">
+        <h1>BlackJack</h1>
+        <button id="goGame">게임 시작</button>
+        <button id="goExp">게임 설명</button>
+        <button id="goEnd">게임 종료</button>
+    </div>
+
+    <!-- 게임 설명 화면 -->
+    <div id="exp" class="srn">
+        <h2>게임 설명</h2>
+        <!-- <p>
+            블랙잭은 카드 합을 21에 가깝게 만드는 게임입니다.<br>
+            21을 넘으면 패배하며 딜러보다 합이 높으면 승리합니다.<br>
+            초기 자금은 $100이며 배팅 후 게임을 진행합니다.
+        </p> -->
+        <div id="expBox">
+            <p>
+            블랙잭은 카드 합을 21에 가깝게 만드는 게임입니다.<br>
+            21을 넘으면 패배합니다.
+            </p>
+
+            <h3>카드 값</h3>
+            <ul>
+                <li>2~10 → 숫자 그대로</li>
+                <li>J, Q, K → 10</li>
+                <li>A → 1 또는 11 중 유리한 값</li>
+            </ul>
+
+            <h3>게임 진행</h3>
+            <ol>
+                <li>칩 버튼으로 배팅</li>
+                <li>플레이어&딜러 카드 2장씩 (딜러 1장은 뒷면이며 Stand 이후 공개)</li>
+                <li>플레이어: Hit(카드 더 받기) 또는 Stand(멈추기)</li>
+                <li>딜러: 합이 17 이상 될 때까지 카드 받음</li>
+                <li>21 이하에서 더 높은 점수가 승리, 같으면 무승부</li>
+            </ol>
+
+            <h3>자금 변동</h3>
+            <ul>
+                <li>승리 → 배팅 금액만큼 획득</li>
+                <li>패배 → 배팅 금액만큼 잃음</li>
+                <li>무승부 → 변동 없음</li>
+            </ul>
+        </div>
+        <button class="goHome">뒤로</button>
+    </div>
+
+    <!-- 게임 화면 -->
+    <div id="game" class="srn">
+        <h2>BlackJack</h2>
+
+        <!-- 딜러 구역 -->
+        <div class="area">
+            <h3>딜러</h3>
+            <div id="dealerCards" class="cards"></div>
+            <p>합: <span id="dealerScore"></span></p>
+        </div>
+
+        <!-- 플레이어 구역 -->
+        <div class="area">
+            <h3>플레이어</h3>
+            <div id="playerCards" class="cards"></div>
+            <p>합: <span id="playerScore"></span></p>
+        </div>
+
+        <!-- 배팅 -->
+        <div id="betting">
+            <div id="m">
+                <p>현재 자금: $<span id="money"></span></p>
+                <p>배팅 금액: $<span id="bet"></span></p>
+            </div>
+            <div id="b">
+                <button id="btn5">+$5</button>
+                <button id="btn10">+$10</button>
+                <button id="btnAllIn">All-In</button>
+                <button id="startGame">시작</button>
+            </div>
+        </div>
+
+        <!-- 게임 진행 -->
+        <div id="play">
+            <button id="btnHit" disabled>Hit</button>
+            <button id="btnStand" disabled>Stand</button>
+        </div>
+
+        <button class="goHome">뒤로</button>
+    </div>
+</body>
+</html>
